@@ -1,4 +1,4 @@
-const CACHE='photoskazka-v1.1';
+const CACHE='photoskazka-v1.2';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{for(const path of FILES){const response=await fetch(path,{cache:'reload'});if(!response.ok)throw Error('Не удалось загрузить '+path);await c.put(path,response)}}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('photoskazka-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
